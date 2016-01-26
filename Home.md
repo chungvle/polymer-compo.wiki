@@ -16,7 +16,4 @@ Declarative Composition: A web application consists of one or more views. Polyme
 
 ![View Composition](https://drive.google.com/open?id=0Byw577SFH725RTJIZFNZekdIWEE)
 
-![View Composition](https://drive.google.com/open?id=0Byw577SFH725RTJIZFNZekdIWEE)
-
-[View Composition](https://drive.google.com/open?id=0Byw577SFH725RTJIZFNZekdIWEE)
 
