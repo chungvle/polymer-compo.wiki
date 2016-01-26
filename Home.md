@@ -14,6 +14,6 @@ Declarative Composition: A web application consists of one or more views. Polyme
 * a container is usually an HTML `<div></div>` element.
 * the resulting app has the Input View bound to the container.
 
-![View Composition](polymer-compo-pix/ViewComposition.png)
+![View Composition](images/ViewComposition.PNG)
 
 
