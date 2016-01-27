@@ -11,53 +11,75 @@ These are fundamental in supporting declarative composition which is the goal of
 
 **Declarative Composition**: A web application consists of one or more views. **Polymer-compo**’s application composition approach involves composing such views to build up the applications. Composition can be done declaratively which doesn’t involve writing JavaScript code. More importantly, key events and transitions are defined explicitly making the resulting apps easier to understand and robust.
 
-**View Composition:** A view is any UI component that has a presence in a browser window. For example, an input element can be a view; a list of items is another view. Using polymer-compo, a view is composed into an app in the following way:
-* a container for the composed view is defined in the application shell. In our example, the app simply defines an app logo, and a container for an input view called inputContainer. 
+**View Composition:** A view is any UI component that has a presence in a browser window. For example, an input element can be a view; a list of items is another view. As illustrated in Fig.1. View Composition, a view is composed into an app in the following way:
+* a container for the composed view is defined in the application shell. In our example, the app simply defines an app logo, and a container for the inputView called inputContainer. 
 * a container is usually an HTML `<div></div>` element.
-* the resulting app has the Input View bound to the container.
+* the composition definition includes a state transition that responds to a specific event. When that event occurs, the transition to the state executes which causes inputView to be assigned to inputContainer.
 
-<img src="https://github.com/chungvle/polymer-compo/wiki/images/ViewComposition.PNG" width="500" alt="View Composition Illustration">
+<img src="https://github.com/chungvle/polymer-compo/wiki/images/Fig1ViewComposition.PNG" width="500" alt="Fig.1">
    
-**Declarative Composition using State/Event/Transition**: Composition is defined using States, Events, and Transitions.
-* a view is rendered by a component which is any Polymer custom element with an interface
-* a component is encapsulated by a State providing an interface to its: 
-    * input params, 
-    * output params, and 
-    * views.
+**Composition Definition**: the box “Composition Definition” in Fig.1 contains the definition of a state transition for a specific event. In this example, it is triggered by the Application Start Event. Fig.2.a illustrates the flow:
+1. StartEvent listens to the Application Start Event; 
+2. When that happens it fires up Input State Transition, and passes on the event values
+3. Input State Transition takes the event values and sends them to the Input State. 
+4. In addition, it assigns the view, i.e. inputView, to inputContainer.
 
-<img src="https://github.com/chungvle/polymer-compo/wiki/images/InputState.PNG" width="300" alt="Input State Illustration">
+
+<img src="https://github.com/chungvle/polymer-compo/wiki/images/Fig2aStartEventStateTransition.PNG" width="300" alt="Fig. 2.a">
+   
+**Event**: plays a mediator role; it listens to changes in outputs from a State, or an application event, e.g. Application Start Event, and broadcasts an event when that happens. It defines
+* target: a state or an application
+* event values: the values it listens for changes and broadcasts.
+   
+Event is implemented by the element sc-event. The first element in Fig.2.b defines the event “startEvent”. 
+    
+<img src="https://github.com/chungvle/polymer-compo/wiki/images/Fig2abStartEventStateTransitionDefinition.PNG" width="300" alt="Fig. 2.b">
+   
+**Transition**: listen to an Event, and executes transition to a State when the event happens. It defines:
+* Events: the Events it listens to (it’s possible for a transition to listen to more than one event, but the majority of the cases, it only listens one event.)
+* Transition to: the State to transition to
+* Containers: the container and view mappings.
+    
+Transition is implemented by the element sc-transition. The second element in Fig.2.b defines the transition “inputStateTransition”. 
+
+
+**State**: A State encapsulates a component which is any Polymer custom element with an an interface that provides access to the component’s:
+* input params, 
+* output params, and 
+* views
+   
+State is implemented by the element sc-state. The third element in Fig.2.b defines the state “inputState”.
+
+**Managing Multiple Views using State Manager**: In general, an application contains multiple views which are supported by a multitude of States, Events and Transitions. They are defined inside a State Manager.
+   
+**State Manager**: As illustrated in Fig.3.a, a State Manager defines all the Components, States, Events and Transitions needed for an application. A State Manager is defined within the context of a Composition, which defines an interface to start the application, and to handle history management. The simplest composition includes a state manager as described in Fig.3.b. In other cases, a composition might contain other compositions. 
    
 
-* a State is composed into an app via an Event which is triggered by actions including user interactions with the user interface
-* when the Event happens, a Transition sends the event values to the State, and connects the View supported by the State to the container defined in the app.
+<img src="https://github.com/chungvle/polymer-compo/wiki/images/Fig3aStateManager.PNG" width="250" alt="Fig.3.a">
    
+State Manager is implemented by the element sc-manager. In our example, it includes the definitions for startEvent and its state and transition. In addition, it also defines the remain events, states and transitions which will be described below.
 
-<img src="https://github.com/chungvle/polymer-compo/wiki/images/ApplicationStartEvent.PNG" width="250" alt="Application Start Event Illustration">
-<img src="https://github.com/chungvle/polymer-compo/wiki/images/ApplicationStartEventDefinition.PNG"  width="400" alt="Application Start Event Definition Illustration">
+<img src="https://github.com/chungvle/polymer-compo/wiki/images/Fig3bStateManagerDefinition.PNG"  width="400" alt="Fig.3.b">
    
-**Managing Multiple Views using State Manager**: In general, an application contains multiple views which are supported by a multitude of States, Events and Transitions. A State Manager defines all the Components, States, Events and Transitions needed for an application. A State Manager is defined within the context of a Composition, which defines an interface to start the application, and to handle history management. The simplest composition includes a state manager as described here. In other cases, a composition might contain other compositions. 
+**A Composed Application with Multiple Views**: Let’s expand our example to include multiple views as shown in Fig.4.
    
-<img src="https://github.com/chungvle/polymer-compo/wiki/images/StateManager.PNG" width="200" alt="State Manager Illustration">
-<img src="https://github.com/chungvle/polymer-compo/wiki/images/StateManagerDefinition.PNG"  width="400" alt="State Manager Definition Illustration">
-   
-**A Composed Application with Multiple Views**: Let’s expand our example to include multiple views.
-   
-<img src="https://github.com/chungvle/polymer-compo/wiki/images/MultipleViews.PNG"  width="500" alt="Multiple Views Illustration">
+<img src="https://github.com/chungvle/polymer-compo/wiki/images/Fig4MultipleViews.PNG"  width="400" alt="Fig.4">
    
 The application shell now defines three containers: Input Container, List Container and Detail Container. The composed application is filled with the corresponding views. In practice, this is a common application pattern. 
 * The Input View prompt the user to enter a keyword. For example, an application providing information for City might prompt the user to enter a city name.
 * The List View sends the input as a search term to some kind of web services to receive a list of results. Flickr and YouTube are good examples of this type of web services. The result is a list of meta data for pictures or video, respectively. When the user clicks on an item in the list, 
-* the Detail View is rendered using the information provided in the item. In the case of Flickr, the Detail View renders a picture while Youtube would render a video player.
+* The Detail View is rendered using the information provided in the item. In the case of Flickr, the Detail View renders a picture while Youtube would render a video player.
+   
+The ListState is introduced to add the ListView to the app. This is triggered by the Input Changed Event which is fired when an input is entered by the user into the Input View as shown in Fig.5.a. The Event, State and Transition definition is shown in Fig.5.b.
+   
+<img src="https://github.com/chungvle/polymer-compo/wiki/images/Fig5aInputSelectedEventStateTransition.PNG" width="200" alt="Fig.5.a">
+<img src="https://github.com/chungvle/polymer-compo/wiki/images/Fig5bInputSelectedEventStateTransitionDefinition.PNG"  width="400" alt="Fig.5.b">
 
-The ListState is introduced to add the ListView to the app. This is triggered by an input entered by the user into the Input View:
-    
-<img src="https://github.com/chungvle/polymer-compo/wiki/images/InputSelectedEventTransition.PNG"  width="250" alt="Input Selected Event Transition Illustration">
-<img src="https://github.com/chungvle/polymer-compo/wiki/images/InputSelectedEventTransitionDefinition.PNG"  width="400" alt="Input Selected Event Transition Definition Illustration">
-    
-Finally, the DetailState is introduced to add the DetailView to the app. This is triggered by the user selecting an item in the list.
-    
-<img src="https://github.com/chungvle/polymer-compo/wiki/images/ItemSelectedEventTransition.PNG" width="250" alt="Item Selected Event Transition Illustration">
-<img src="https://github.com/chungvle/polymer-compo/wiki/images/ItemSelectedEventTransitionDefinition.PNG" width="400" alt="Item Selected Event Transition Definition Illustration">
+   
+Finally, the DetailState is introduced to add the DetailView to the app. This is triggered by the user selecting an item in the list as illustrated in Fig.6.a. The Event and State Transition Definition are shown in Fig.6.b.
+   
+<img src="https://github.com/chungvle/polymer-compo/wiki/images/Fig6aItemSelectedEventStateTransition.PNG" width="200" alt="Fig.6.a">
+<img src="https://github.com/chungvle/polymer-compo/wiki/images/Fig5bItemSelectedEventStateTransitionDefinition.PNG"  width="400" alt="Fig.6.b">
     
 As described above, compositions are declarative. The only code that needs to be written is one line to start the whole app, e.g. this.$.cityinfoComposition.startApplication();
 
