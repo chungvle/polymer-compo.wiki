@@ -1,13 +1,13 @@
 # Welcome to the polymer-compo wiki!
 **polymer-compo** is a framework to support declarative composition of applications from web components. In addition, it supports history management using pushState/popState. PolymerCompo is implemented using Polymer 1.0.
 
-This page describes the key concepts behind **polymer-compo**, and its approach toward application composition.
+This page describes the key concepts behind **polymer-compo**, and its approach toward **application composition**.
 
 **Google Polymer 1.0:** Polymer lets you build encapsulated, reusable elements that work just like HTML elements, to use in building web applications. Among its powerful features, Polymer 1.0 elements are: 
 * Responsive to property and attribute changes
 * Responsive to methods that manipulate its internal state.
 
-These are fundamental in supporting declarative composition which is the goal of polymer-compo.
+These are fundamental in supporting declarative composition which is the goal of polymer-compo. Without Google Polymer 1.0, this project would not be possible.
 
 **Declarative Composition**: A web application consists of one or more views. **Polymer-compo**’s application composition approach involves composing such views to build up the application. Composition can be done declaratively which doesn’t involve writing JavaScript code. More importantly, key events and transitions are defined explicitly making the resulting apps easier to understand and robust.
 
@@ -20,7 +20,10 @@ These are fundamental in supporting declarative composition which is the goal of
    
 **Declarative Composition using State/Event/Transition**: Composition is defined using States, Events, and Transitions.
 * a view is rendered by a component which is any Polymer custom element with an interface
-* a component is encapsulated by a State providing an interface to the input params, output params and views supported by the components
+* a component is encapsulated by a State providing an interface to its: 
+    * input params, 
+    * output params, and 
+    * views.
 
 <img src="https://github.com/chungvle/polymer-compo/wiki/images/InputState.PNG" width="300" alt="Input State Illustration">
    
