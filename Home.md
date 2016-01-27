@@ -79,6 +79,8 @@ Finally, the DetailState is introduced to add the DetailView to the app. This is
 <img src="https://github.com/chungvle/polymer-compo/wiki/images/Fig6bItemSelectedEventStateTransitionDefinition.PNG"  width="400" alt="Fig.6.b">
     
 As described above, compositions are declarative. The only code that needs to be written is one line to start the whole app, e.g. this.$.cityinfoComposition.startApplication(), where cityinfoComposition is the main composition of the app.
+   
+**Demos**: [polymer-compo](https://github.com/chungvle/polymer-compo) provides three demos to showcase the multiple view composition described above. See the [README](https://github.com/chungvle/polymer-compo/blob/master/README.md) for details including how to run the demos.
 
 **Implementation**: polymer-compo provides
 * An implementation of `<sc-event>`, `<sc-transition>`, `<sc-state>`, `<sc-manager>`, `<sc-composition>`, and related elements in the directory **state-composition**
