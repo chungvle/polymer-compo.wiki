@@ -1,5 +1,5 @@
 # Web Application Composition Using Polymer-compo
-**Polymer-compo** is a set of custom elements designed to support declarative composition of applications from web components. In addition, **polymer-compo** supports history management using pushState/popState. **Polymer-compo** is implemented using Google Polymer 1.0.
+**[Polymer-compo](https://github.com/chungvle/polymer-compo)** is a set of custom elements designed to support declarative composition of applications from web components. In addition, **polymer-compo** supports history management using pushState/popState. **Polymer-compo** is implemented using Google Polymer 1.0.
 
 This page describes key concepts behind **polymer-compo**, and its approach toward **application composition**.
 
@@ -82,7 +82,7 @@ As described above, compositions are declarative. The only code that needs to be
    
 **Demos**: [polymer-compo](https://github.com/chungvle/polymer-compo) provides three demos to showcase the multiple view composition described above. See the [README](https://github.com/chungvle/polymer-compo/blob/master/README.md) for details including how to run the demos.
 
-**Implementation**: polymer-compo provides
+**Implementation**: [polymer-compo](https://github.com/chungvle/polymer-compo) provides:
 * An implementation of `<sc-event>`, `<sc-transition>`, `<sc-state>`, `<sc-manager>`, `<sc-composition>`, and related elements in the directory **state-composition**
 * Components encapsulated by the states are in the directory **elements**
 * Sample compositions are provided in the directory **compositions**
