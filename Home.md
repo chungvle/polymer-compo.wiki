@@ -1,9 +1,9 @@
-# Welcome to the polymer-compo wiki!
-**polymer-compo** is a framework to support declarative composition of applications from web components. In addition, it supports history management using pushState/popState. PolymerCompo is implemented using Polymer 1.0.
+# Web Application Composition Using Polymer-compo
+**Polymer-compo** is a set of custom elements designed to support declarative composition of applications from web components. In addition, **polymer-compo** supports history management using pushState/popState. **Polymer-compo** is implemented using Google Polymer 1.0.
 
-This page describes the key concepts behind **polymer-compo**, and its approach toward **application composition**.
+This page describes key concepts behind **polymer-compo**, and its approach toward **application composition**.
 
-**Google Polymer 1.0:** Polymer lets you build encapsulated, reusable elements that work just like HTML elements, to use in building web applications. Among its powerful features, Polymer 1.0 elements are: 
+**Google Polymer 1.0:** [Polymer](https://github.com/Polymer/polymer) lets you build encapsulated, reusable elements that work just like HTML elements, to use in building web applications. In addition, [Polymer](https://www.polymer-project.org/1.0/docs/devguide/feature-overview.html) elements are: 
 * Responsive to property and attribute changes
 * Responsive to methods that manipulate its internal state.
 
