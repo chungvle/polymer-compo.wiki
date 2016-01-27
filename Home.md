@@ -16,10 +16,8 @@ These are fundamental in supporting declarative composition which is the goal of
 * a container is usually an HTML `<div></div>` element.
 * the resulting app has the Input View bound to the container.
 
-<img src="https://github.com/chungvle/polymer-compo/wiki/images/ViewComposition.PNG" align="left" width="500" alt="View Composition Illustration">
-<p style="clear:both"/>
+<img src="https://github.com/chungvle/polymer-compo/wiki/images/ViewComposition.PNG" width="500" alt="View Composition Illustration">
    
-
 **Declarative Composition using State/Event/Transition**: Composition is defined using States, Events, and Transitions.
 * a view is rendered by a component which is any Polymer custom element with an interface
 * a component is encapsulated by a State providing an interface to the input params, output params and views supported by the components
