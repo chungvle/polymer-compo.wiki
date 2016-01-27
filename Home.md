@@ -24,3 +24,31 @@ These are fundamental in supporting declarative composition which is the goal of
 
 <img src="https://github.com/chungvle/polymer-compo/wiki/images/InputState.PNG" align="left" width="400" alt="Input State Illustration">
 
+* a State is composed into an app via an Event which is triggered by actions including user interactions with the user interface
+* when the Event happens, a Transition sends the event values to the State, and connects the View supported by the State to the container defined in the app.
+
+<img src="https://github.com/chungvle/polymer-compo/wiki/images/ApplicationStartEvent.PNG" align="left" width="400" alt="Application Start Event Illustration">
+<img src="https://github.com/chungvle/polymer-compo/wiki/images/ApplicationStartEventDefinition.PNG" align="left" width="400" alt="Application Start Event Definition Illustration">
+
+**Managing Multiple Views using State Manager**: In general, an application contains multiple views which are supported by a multitude of States, Events and Transitions. A State Manager defines all the Components, States, Events and Transitions needed for an application. A State Manager is defined within the context of a Composition, which defines an interface to start the application, and to handle history management. The simplest composition includes a state manager as described here. In other cases, a composition might contain other compositions. 
+<img src="https://github.com/chungvle/polymer-compo/wiki/images/StateManager.PNG" align="left" width="400" alt="State Manager Illustration">
+<img src="https://github.com/chungvle/polymer-compo/wiki/images/StateManagerDefinition.PNG" align="left" width="400" alt="State Manager Definition Illustration">
+
+**A Composed Application with Multiple Views**: Let’s expand our example to include multiple views.
+<img src="https://github.com/chungvle/polymer-compo/wiki/images/MultipleViews.PNG" align="left" width="400" alt="Multiple Views Illustration">
+   
+The application shell now defines three containers: Input Container, List Container and Detail Container. The composed application is filled with the corresponding views. In practice, this is a common application pattern. 
+* The Input View prompt the user to enter a keyword. For example, an application providing information for City might prompt the user to enter a city name.
+* The List View sends the input as a search term to some kind of web services to receive a list of results. Flickr and YouTube are good examples of this type of web services. The result is a list of meta data for pictures or video, respectively. When the user clicks on an item in the list, 
+* the Detail View is rendered using the information provided in the item. In the case of Flickr, the Detail View renders a picture while Youtube would render a video player.
+
+The ListState is introduced to add the ListView to the app. This is triggered by an input entered by the user into the Input View:
+<img src="https://github.com/chungvle/polymer-compo/wiki/images/InputSelectedEventTransition.PNG" align="left" width="400" alt="Input Selected Event Transition Illustration">
+<img src="https://github.com/chungvle/polymer-compo/wiki/images/InputSelectedEventTransitionDefinition.PNG" align="left" width="400" alt="Input Selected Event Transition Definition Illustration">
+
+Finally, the DetailState is introduced to add the DetailView to the app. This is triggered by the user selecting an item in the list.
+<img src="https://github.com/chungvle/polymer-compo/wiki/images/ItemSelectedEventTransition.PNG" align="left" width="400" alt="Item Selected Event Transition Illustration">
+<img src="https://github.com/chungvle/polymer-compo/wiki/images/ItemSelectedEventTransitionDefinition.PNG" align="left" width="400" alt="Item Selected Event Transition Definition Illustration">
+
+As described above, compositions are declarative. The only code that needs to be written is one line to start the whole app, e.g. this.$.cityinfoComposition.startApplication();
+
