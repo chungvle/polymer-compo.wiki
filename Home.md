@@ -9,7 +9,7 @@ This page describes key concepts behind **polymer-compo**, and its approach towa
 
 These are fundamental in supporting declarative composition which is the goal of polymer-compo. Without Google Polymer 1.0, this project would not be possible.
 
-**Declarative Composition**: A web application consists of one or more views. **Polymer-compo**’s application composition approach involves composing such views to build up the application. Composition can be done declaratively which doesn’t involve writing JavaScript code. More importantly, key events and transitions are defined explicitly making the resulting apps easier to understand and robust.
+**Declarative Composition**: A web application consists of one or more views. **Polymer-compo**’s application composition approach involves composing such views to build up the applications. Composition can be done declaratively which doesn’t involve writing JavaScript code. More importantly, key events and transitions are defined explicitly making the resulting apps easier to understand and robust.
 
 **View Composition:** A view is any UI component that has a presence in a browser window. For example, an input element can be a view; a list of items is another view. Using polymer-compo, a view is composed into an app in the following way:
 * a container for the composed view is defined in the application shell. In our example, the app simply defines an app logo, and a container for an input view called inputContainer. 
