@@ -12,7 +12,7 @@ These are fundamental in supporting declarative composition which is the goal of
 **Declarative Composition**: A web application consists of one or more views. **Polymer-compo**’s application composition approach involves composing such views to build up the applications. Composition can be done declaratively which doesn’t involve writing JavaScript code. More importantly, key events and transitions are defined explicitly making the resulting apps easier to understand and robust.
 
 **View Composition:** A view is any UI component that has a presence in a browser window. For example, an input element can be a view; a list of items is another view. As illustrated in Fig.1. View Composition, a view is composed into an app in the following way:
-* a container for the composed view is defined in the application shell. In our example, the app simply defines an app logo, and a container for the inputView called inputContainer. 
+* the application shell defines a container for the composed view. In our example, the app simply defines an app logo, and a container for the inputView called inputContainer. 
 * a container is usually an HTML `<div></div>` element.
 * the composition definition includes a state transition that responds to a specific event. When that event occurs, the transition to the state executes which causes inputView to be assigned to inputContainer.
 
