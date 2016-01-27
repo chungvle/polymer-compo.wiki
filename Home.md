@@ -19,10 +19,11 @@ These are fundamental in supporting declarative composition which is the goal of
 <img src="https://github.com/chungvle/polymer-compo/wiki/images/Fig1ViewComposition.PNG" width="500" alt="Fig.1">
    
 **Composition Definition**: the box “Composition Definition” in Fig.1 contains the definition of a state transition for a specific event. In this example, it is triggered by the Application Start Event. Fig.2.a illustrates the flow:
-* 1. StartEvent listens to the Application Start Event; 
-* 2. When that happens it fires up Input State Transition, and passes on the event values
-* 3. Input State Transition takes the event values and sends them to the Input State. 
-* 4. In addition, it assigns the view, i.e. inputView, to inputContainer.
+   
+1. StartEvent listens to the Application Start Event; 
+2. When that happens it fires up Input State Transition, and passes on the event values
+3. Input State Transition takes the event values and sends them to the Input State. 
+4. In addition, it assigns the view, i.e. inputView, to inputContainer.
 
 
 <img src="https://github.com/chungvle/polymer-compo/wiki/images/Fig2aStartEventStateTransition.PNG" width="270" alt="Fig. 2.a">
@@ -56,7 +57,7 @@ State is implemented by the element sc-state. The third element in Fig.2.b defin
 <img src="https://github.com/chungvle/polymer-compo/wiki/images/Fig3aStateManager.PNG" width="170" alt="Fig.3.a">
 <img src="https://github.com/chungvle/polymer-compo/wiki/images/Fig3bStateManagerDefinition.PNG"  width="400" alt="Fig.3.b">
        
-State Manager is implemented by the element sc-manager. In our example, it includes the definitions for startEvent and its state and transition. In addition, it also defines the remain events, states and transitions which will be described below.
+State Manager is implemented by the element sc-manager. In our example, it includes the definitions for startEvent and its state and transition. In addition, it also defines the remaining events, states and transitions which will be described below.
 
 
    
