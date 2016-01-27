@@ -33,7 +33,7 @@ These are fundamental in supporting declarative composition which is the goal of
    
 Event is implemented by the element sc-event. The first element in Fig.2.b defines the event “startEvent”. 
     
-<img src="https://github.com/chungvle/polymer-compo/wiki/images/Fig2abStartEventStateTransitionDefinition.PNG" width="300" alt="Fig. 2.b">
+<img src="https://github.com/chungvle/polymer-compo/wiki/images/Fig2bStartEventStateTransitionDefinition.PNG" width="300" alt="Fig. 2.b">
    
 **Transition**: listen to an Event, and executes transition to a State when the event happens. It defines:
 * Events: the Events it listens to (it’s possible for a transition to listen to more than one event, but the majority of the cases, it only listens one event.)
