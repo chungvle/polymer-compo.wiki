@@ -22,7 +22,7 @@ These are fundamental in supporting declarative composition which is the goal of
 * a view is rendered by a component which is any Polymer custom element with an interface
 * a component is encapsulated by a State providing an interface to the input params, output params and views supported by the components
 
-<img src="https://github.com/chungvle/polymer-compo/wiki/images/InputState.PNG" width="400" alt="Input State Illustration">
+<img src="https://github.com/chungvle/polymer-compo/wiki/images/InputState.PNG" width="300" alt="Input State Illustration">
    
 
 * a State is composed into an app via an Event which is triggered by actions including user interactions with the user interface
@@ -38,6 +38,7 @@ These are fundamental in supporting declarative composition which is the goal of
 <img src="https://github.com/chungvle/polymer-compo/wiki/images/StateManagerDefinition.PNG"  width="400" alt="State Manager Definition Illustration">
    
 **A Composed Application with Multiple Views**: Let’s expand our example to include multiple views.
+   
 <img src="https://github.com/chungvle/polymer-compo/wiki/images/MultipleViews.PNG"  width="500" alt="Multiple Views Illustration">
    
 The application shell now defines three containers: Input Container, List Container and Detail Container. The composed application is filled with the corresponding views. In practice, this is a common application pattern. 
