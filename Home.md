@@ -1,13 +1,14 @@
 # Web Application Composition Using Polymer-compo
+
+This page describes key concepts behind **polymer-compo**, and its approach toward **application composition**. 
+   
 **[Polymer-compo](https://github.com/chungvle/polymer-compo)** is a set of custom elements designed to support declarative composition of applications from web components. In addition, **polymer-compo** supports history management using pushState/popState. **Polymer-compo** is implemented using Google Polymer 1.0.
 
-This page describes key concepts behind **polymer-compo**, and its approach toward **application composition**.
-
-**Google Polymer 1.0:** [Polymer](https://github.com/Polymer/polymer) lets you build encapsulated, reusable elements that work just like HTML elements, to use in building web applications. In addition, [Polymer](https://www.polymer-project.org/1.0/docs/devguide/feature-overview.html) elements are: 
+**Google Polymer 1.0:** [Polymer](https://github.com/Polymer/polymer) lets you build encapsulated, reusable elements that work just like HTML elements, to use in building web applications. [Polymer](https://www.polymer-project.org/1.0/docs/devguide/feature-overview.html) elements are: 
 * Responsive to property and attribute changes
 * Responsive to methods that manipulate its internal state.
 
-These are fundamental and necessary in supporting declarative composition which is the goal of polymer-compo. Furthermore, Google Polymer 1.0 comes with a rich and coherent collection of pre-built elements under the Material Design guidelines. Overall, Polymer is a powerful web component platform and is fun to work with.
+In addition, Google Polymer 1.0 comes with a rich and coherent collection of pre-built elements under the Material Design guidelines. It is a powerful web component platform and is fun to work with. However, what still missing is a way to compose new applications from components. That is where **polymer-compo** comes in.
 
 **Declarative Composition**: A web application consists of one or more views. **Polymer-compo**’s application composition approach involves composing such views to build up the applications. Composition can be done declaratively which doesn’t involve writing JavaScript code. More importantly, key events and transitions are captured explicitly making the resulting apps easier to understand and robust.
 
