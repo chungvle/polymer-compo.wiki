@@ -1,6 +1,6 @@
 # Web Application Composition Using Polymer-compo
 
-This page describes key concepts behind **polymer-compo**, and its approach toward **application composition**. 
+This page describes key concepts behind **polymer-compo** and its approach toward **application composition**. 
    
 **[Polymer-compo](https://github.com/chungvle/polymer-compo)** is a set of custom elements designed to support declarative composition of applications from web components. In addition, **polymer-compo** supports history management using pushState/popState. **Polymer-compo** is implemented using Google Polymer 1.0.
 
